@@ -766,3 +766,22 @@ body {
         flex-direction: column;
     }
 }
+      .repo-main { padding: 40px 0; }
+        .repo-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+        .repo-header h2 { color: var(--primary); font-size: 2rem; }
+        .repo-header p { color: #64748b; }
+        .repo-controls { display: flex; gap: 12px; flex-wrap: wrap; }
+        .repo-search, .repo-select { padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); font-size: 0.95rem; }
+        .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+        .folder-pill { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: #eef2f7; border-radius: 12px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .folder-pill:hover { background: #e2e8f0; transform: translateY(-2px); }
+        .folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .folder-icon { color: #475569; font-size: 1.15rem; }
+        .folder-name { color: var(--text-dark); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .folder-menu { background: transparent; border: none; color: #475569; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+        .repo-modal { display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.6); align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+        .repo-modal.active { display: flex; }
+        .repo-modal-card { background: #fff; padding: 24px; border-radius: 12px; max-width: 420px; width: 100%; }
+        .repo-modal-card h3 { color: var(--primary); margin-bottom: 8px; }
+        .repo-modal-card p { color: #64748b; margin-bottom: 20px; }
+        .repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
