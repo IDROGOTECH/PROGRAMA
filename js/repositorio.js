@@ -13,7 +13,7 @@ const carpetasCursos = [
   { nombre: "Física 2", area: "Ciencias Básicas", precio: PRECIO_CARPETA },
   { nombre: "Física 3", area: "Ciencias Básicas", precio: PRECIO_CARPETA },
   { nombre: "Geología", area: "Geotecnia", precio: PRECIO_CARPETA },
-  { nombre: "Introducción al...", area: "General", precio: PRECIO_CARPETA },
+  { nombre: "Introducción al Análisis Estructural", area: "General", precio: PRECIO_CARPETA },
   { nombre: "Mecánica de Fluidos", area: "Hidráulica", precio: PRECIO_CARPETA },
   { nombre: "Metrados en...", area: "Gestión", precio: PRECIO_CARPETA },
   { nombre: "Química 1", area: "Ciencias Básicas", precio: PRECIO_CARPETA },
