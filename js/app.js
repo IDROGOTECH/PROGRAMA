@@ -23,43 +23,77 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================================
-    // NUEVA INCORPORACIÓN: SALUDO NAVIDEÑO 2026-2027
+    // SALUDO NAVIDEÑO FLOTANTE 5s (EMPIEZA PEQUEÑO)
     // =====================================================
 
     const christmasIntro = document.getElementById('christmas-intro');
     const christmasEffects = document.getElementById('christmas-effects');
+    const christmasToggle = document.getElementById('christmas-toggle');
+    const christmasClose = document.getElementById('christmas-close');
 
     if (christmasIntro && christmasEffects) {
 
         const emojis = ['🎈', '🎄', '🎅', '🎁', '✨', '❄️', '🔔'];
 
         for (let i = 0; i < 24; i++) {
-
             const balloon = document.createElement('span');
-
             balloon.classList.add('christmas-floating');
-
-            balloon.textContent = emojis[
-                Math.floor(Math.random() * emojis.length)
-            ];
-
+            balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
             balloon.style.left = Math.random() * 100 + '%';
-            balloon.style.animationDelay = Math.random() * 2 + 's';
-            balloon.style.animationDuration = (3 + Math.random() * 3) + 's';
-
+            balloon.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
+            balloon.style.animationDuration = (3.2 + Math.random() * 2.2).toFixed(2) + 's';
             christmasEffects.appendChild(balloon);
         }
 
-        // Mostrar el saludo durante 5 segundos
-        setTimeout(() => {
-            christmasIntro.classList.add('christmas-hide');
-        }, 5000);
+        let hideTimer = null;
+        let removeTimer = null;
 
-        // Retirar los elementos al finalizar
-        setTimeout(() => {
-            christmasIntro.remove();
-            christmasEffects.remove();
-        }, 6000);
+        const scheduleHideAfter5s = () => {
+            clearTimeout(hideTimer);
+            clearTimeout(removeTimer);
+
+            hideTimer = setTimeout(() => {
+                if (document.body.contains(christmasIntro)) {
+                    christmasIntro.classList.add('christmas-hide');
+                }
+            }, 5000);
+
+            removeTimer = setTimeout(() => {
+                if (document.body.contains(christmasIntro)) christmasIntro.remove();
+                if (document.body.contains(christmasEffects)) christmasEffects.remove();
+            }, 5800);
+        };
+
+        // Empieza pequeño (píldora) y se expande tras 0.9s para mostrarse 5 segundos
+        const autoExpand = setTimeout(() => {
+            if (!christmasIntro.classList.contains('christmas-hide')) {
+                christmasIntro.classList.remove('is-mini');
+                christmasIntro.classList.add('is-open');
+                scheduleHideAfter5s();
+            }
+        }, 900);
+
+        if (christmasToggle) {
+            christmasToggle.addEventListener('click', () => {
+                clearTimeout(autoExpand);
+                christmasIntro.classList.remove('is-mini');
+                christmasIntro.classList.add('is-open');
+                scheduleHideAfter5s();
+            });
+        }
+
+        if (christmasClose) {
+            christmasClose.addEventListener('click', () => {
+                clearTimeout(autoExpand);
+                clearTimeout(hideTimer);
+                clearTimeout(removeTimer);
+                christmasIntro.classList.add('christmas-hide');
+                setTimeout(() => {
+                    if (document.body.contains(christmasIntro)) christmasIntro.remove();
+                    if (document.body.contains(christmasEffects)) christmasEffects.remove();
+                }, 500);
+            });
+        }
     }
 
 });
