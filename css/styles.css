@@ -911,10 +911,10 @@ body {
 .christmas-floating,
 .christmas-balloon {
     position: absolute;
-    bottom: -80px;
+    top: -80px;
     font-size: 28px;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
-    animation: balloonRise 5s linear forwards;
+    animation: balloonRain 5.5s linear forwards;
 }
 
 @keyframes christmasGrow {
@@ -946,16 +946,19 @@ body {
     }
 }
 
-@keyframes balloonRise {
+@keyframes balloonRain {
     0% {
-        transform: translateY(0) rotate(0deg);
+        transform: translate3d(0, 0, 0) rotate(-10deg);
         opacity: 0;
     }
-    15% {
+    12% {
         opacity: 1;
     }
+    50% {
+        transform: translate3d(22px, 55vh, 0) rotate(12deg);
+    }
     100% {
-        transform: translateY(-110vh) rotate(25deg);
+        transform: translate3d(-18px, 112vh, 0) rotate(-16deg);
         opacity: 0;
     }
 }
