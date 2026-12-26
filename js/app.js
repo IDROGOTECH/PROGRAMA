@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================================
-    // LLUVIA NAVIDEÑA + MENSAJE FLOTANTE 5s
+    // SALUDO CENTRAL QUE CRECE 5s Y EXPLOTA EN GLOBITOS
     // =====================================================
 
     const rainLayer = document.getElementById('xmas-rain-layer');
@@ -34,7 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (rainLayer && toast) {
         const items = ['🎈', '🎄', '🎅', '🎁', '❄️', '✨', '🔔'];
 
-        for (let i = 0; i < 34; i++) {
+        // Lluvia suave de fondo
+        rainLayer.innerHTML = '';
+        for (let i = 0; i < 28; i++) {
             const drop = document.createElement('span');
             drop.className = 'xmas-drop';
             drop.textContent = items[Math.floor(Math.random() * items.length)];
@@ -45,45 +47,78 @@ document.addEventListener('DOMContentLoaded', () => {
             rainLayer.appendChild(drop);
         }
 
-        let autoHideTimer = null;
+        // Explosión de globitos desde el centro
+        const explodeBalloons = () => {
+            const burstLayer = document.createElement('div');
+            burstLayer.className = 'xmas-burst-layer';
+            document.body.appendChild(burstLayer);
+
+            const total = 38;
+            for (let i = 0; i < total; i++) {
+                const b = document.createElement('span');
+                b.className = 'xmas-burst-balloon';
+                b.textContent = items[Math.floor(Math.random() * items.length)];
+
+                const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
+                const distance = 140 + Math.random() * 280;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 40;
+                const rot = (Math.random() * 120 - 60).toFixed(0) + 'deg';
+
+                b.style.setProperty('--tx', tx.toFixed(0) + 'px');
+                b.style.setProperty('--ty', ty.toFixed(0) + 'px');
+                b.style.setProperty('--rot', rot);
+                b.style.fontSize = (22 + Math.random() * 18).toFixed(0) + 'px';
+                b.style.animationDuration = (0.9 + Math.random() * 0.65).toFixed(2) + 's';
+
+                burstLayer.appendChild(b);
+            }
+
+            setTimeout(() => burstLayer.remove(), 1700);
+        };
+
+        let growTimer = null;
         let cleanupTimer = null;
 
-        const openFor5Seconds = () => {
-            clearTimeout(autoHideTimer);
+        const runCenterIntro = () => {
+            clearTimeout(growTimer);
             clearTimeout(cleanupTimer);
 
-            toast.classList.remove('is-mini', 'is-gone');
-            toast.classList.add('is-open');
+            toast.classList.remove('is-mini', 'is-gone', 'is-bursting');
+            toast.classList.add('is-center', 'is-open');
 
-            autoHideTimer = setTimeout(() => {
-                toast.classList.add('is-gone');
+            // A los 5s explota en globitos y desaparece
+            growTimer = setTimeout(() => {
+                toast.classList.add('is-bursting');
+                explodeBalloons();
             }, 5000);
 
             cleanupTimer = setTimeout(() => {
                 toast.remove();
                 rainLayer.remove();
-            }, 5600);
+            }, 5650);
         };
 
-        const startTimer = setTimeout(openFor5Seconds, 900);
+        const startTimer = setTimeout(runCenterIntro, 600);
 
         if (pillBtn) {
             pillBtn.addEventListener('click', () => {
                 clearTimeout(startTimer);
-                openFor5Seconds();
+                runCenterIntro();
             });
         }
 
         if (closeBtn) {
             closeBtn.addEventListener('click', () => {
                 clearTimeout(startTimer);
-                clearTimeout(autoHideTimer);
+                clearTimeout(growTimer);
                 clearTimeout(cleanupTimer);
-                toast.classList.add('is-gone');
+                explodeBalloons();
+                toast.classList.add('is-bursting');
                 setTimeout(() => {
                     toast.remove();
                     rainLayer.remove();
-                }, 400);
+                }, 600);
             });
         }
     }
