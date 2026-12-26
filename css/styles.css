@@ -766,83 +766,138 @@ body {
         flex-direction: column;
     }
 }
-      .repo-main { padding: 40px 0; }
-        .repo-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
-        .repo-header h2 { color: var(--primary); font-size: 2rem; }
-        .repo-header p { color: #64748b; }
-        .repo-controls { display: flex; gap: 12px; flex-wrap: wrap; }
-        .repo-search, .repo-select { padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); font-size: 0.95rem; }
-        .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-        .folder-pill { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: #eef2f7; border-radius: 12px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
-        .folder-pill:hover { background: #e2e8f0; transform: translateY(-2px); }
-        .folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .folder-icon { color: #475569; font-size: 1.15rem; }
-        .folder-name { color: var(--text-dark); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .folder-menu { background: transparent; border: none; color: #475569; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-        .repo-modal { display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.6); align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
-        .repo-modal.active { display: flex; }
-        .repo-modal-card { background: #fff; padding: 24px; border-radius: 12px; max-width: 420px; width: 100%; }
-        .repo-modal-card h3 { color: var(--primary); margin-bottom: 8px; }
-        .repo-modal-card p { color: #64748b; margin-bottom: 20px; }
-        .repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+.repo-main { padding: 40px 0; }
+.repo-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.repo-header h2 { color: var(--primary); font-size: 2rem; }
+.repo-header p { color: #64748b; }
+.repo-controls { display: flex; gap: 12px; flex-wrap: wrap; }
+.repo-search, .repo-select { padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); font-size: 0.95rem; }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.folder-pill { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: #eef2f7; border-radius: 12px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.folder-pill:hover { background: #e2e8f0; transform: translateY(-2px); }
+.folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.folder-icon { color: #475569; font-size: 1.15rem; }
+.folder-name { color: var(--text-dark); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.folder-menu { background: transparent; border: none; color: #475569; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.repo-modal { display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.6); align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+.repo-modal.active { display: flex; }
+.repo-modal-card { background: #fff; padding: 24px; border-radius: 12px; max-width: 420px; width: 100%; }
+.repo-modal-card h3 { color: var(--primary); margin-bottom: 8px; }
+.repo-modal-card p { color: #64748b; margin-bottom: 20px; }
+.repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
 /* =====================================================
-   INICIO - SALUDO NAVIDEÑO IDROGOTECH 2026-2027
+   INICIO - SALUDO NAVIDEÑO FLOTANTE 5s IDROGOTECH
    ===================================================== */
 
 .christmas-intro {
     position: fixed;
-    inset: 0;
+    right: 20px;
+    bottom: 20px;
     z-index: 99999;
-    display: flex;
-    justify-content: center;
+    max-width: calc(100vw - 32px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.christmas-mini-btn {
+    display: inline-flex;
     align-items: center;
-    background: rgba(0, 0, 0, 0.88);
-    overflow: hidden;
-    animation: christmasFadeOut 5s ease 0s forwards;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid #ffdf70;
+    background: linear-gradient(135deg, #0a192f, #1d4ed8);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    animation: christmasGrow 0.45s ease forwards;
 }
 
 .christmas-message {
+    display: none;
+    position: relative;
     text-align: center;
     color: #fff;
-    padding: 25px;
-    max-width: 90%;
-    animation: christmasGrow 5s ease forwards;
+    padding: 20px 22px;
+    width: 315px;
+    max-width: 100%;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(10, 25, 47, 0.98), rgba(23, 42, 69, 0.98));
+    border: 1px solid rgba(255, 223, 112, 0.75);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(59, 130, 246, 0.25);
+}
+
+.christmas-intro.is-open .christmas-mini-btn {
+    display: none;
+}
+
+.christmas-intro.is-open .christmas-message {
+    display: block;
+    animation: christmasGrow 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.christmas-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-size: 1.35rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.christmas-close:hover {
+    color: #ffdf70;
 }
 
 .christmas-emojis {
-    font-size: 38px;
-    margin-bottom: 20px;
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
     animation: christmasFloat 2s ease-in-out infinite;
 }
 
-.christmas-message h2 {
-    color: #ffdf70;
-    font-size: clamp(30px, 6vw, 58px);
-    margin: 10px 0;
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+.christmas-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 4px 0 8px;
+    background: linear-gradient(90deg, #ffdf70, #ffffff, #7dd3fc, #ffdf70);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: christmasShine 3s linear infinite;
 }
 
-.christmas-message h3 {
-    color: #fff;
-    font-size: clamp(20px, 4vw, 35px);
-    margin: 12px 0;
+.christmas-brand {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    margin: 6px 0;
 }
 
-.christmas-message p {
-    font-size: clamp(18px, 3vw, 25px);
-    margin: 15px 0;
-}
-
-.christmas-message strong {
+.christmas-brand strong {
     color: #ffdf70;
     font-weight: 800;
+    letter-spacing: 0.5px;
 }
 
-.christmas-message span {
+.christmas-tagline {
     display: block;
-    color: #bdeaff;
-    font-size: clamp(15px, 2.5vw, 21px);
-    margin-top: 12px;
+    color: #93c5fd;
+    font-size: 0.86rem;
+    margin-top: 6px;
+}
+
+.christmas-hide {
+    opacity: 0;
+    transform: translateY(18px) scale(0.8);
+    pointer-events: none;
 }
 
 #christmas-effects {
@@ -853,41 +908,32 @@ body {
     overflow: hidden;
 }
 
+.christmas-floating,
 .christmas-balloon {
     position: absolute;
     bottom: -80px;
-    font-size: 30px;
+    font-size: 28px;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
     animation: balloonRise 5s linear forwards;
 }
 
 @keyframes christmasGrow {
     0% {
-        transform: scale(0.05);
+        transform: scale(0.2);
         opacity: 0;
-    }
-    15% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    75% {
-        transform: scale(1);
-        opacity: 1;
     }
     100% {
-        transform: scale(0.8);
-        opacity: 0;
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
-@keyframes christmasFadeOut {
-    0%, 80% {
-        opacity: 1;
-        visibility: visible;
+@keyframes christmasShine {
+    0% {
+        background-position: 0% center;
     }
     100% {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
+        background-position: 220% center;
     }
 }
 
@@ -896,7 +942,7 @@ body {
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-12px);
+        transform: translateY(-6px);
     }
 }
 
@@ -915,15 +961,20 @@ body {
 }
 
 @media (max-width: 600px) {
+    .christmas-intro {
+        right: 12px;
+        bottom: 12px;
+    }
+
     .christmas-emojis {
-        font-size: 28px;
+        font-size: 20px;
     }
 
     .christmas-message {
-        padding: 15px;
+        padding: 16px;
     }
 }
 
 /* =====================================================
-   FIN - SALUDO NAVIDEÑO IDROGOTECH 2026-2027
+   FIN - SALUDO NAVIDEÑO FLOTANTE 5s IDROGOTECH
    ===================================================== */
