@@ -21,13 +21,64 @@ document.addEventListener('DOMContentLoaded', () => {
         const userObj = JSON.parse(currentUser);
         userNameDisplay.textContent = userObj.name;
     }
+
+    // =====================================================
+    // NUEVA INCORPORACIÓN: SALUDO NAVIDEÑO 2026-2027
+    // =====================================================
+
+    const christmasIntro = document.getElementById('christmas-intro');
+    const christmasEffects = document.getElementById('christmas-effects');
+
+    if (christmasIntro && christmasEffects) {
+
+        const emojis = ['🎈', '🎄', '🎅', '🎁', '✨', '❄️', '🔔'];
+
+        for (let i = 0; i < 24; i++) {
+
+            const balloon = document.createElement('span');
+
+            balloon.classList.add('christmas-floating');
+
+            balloon.textContent = emojis[
+                Math.floor(Math.random() * emojis.length)
+            ];
+
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            balloon.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+            christmasEffects.appendChild(balloon);
+        }
+
+        // Mostrar el saludo durante 5 segundos
+        setTimeout(() => {
+            christmasIntro.classList.add('christmas-hide');
+        }, 5000);
+
+        // Retirar los elementos al finalizar
+        setTimeout(() => {
+            christmasIntro.remove();
+            christmasEffects.remove();
+        }, 6000);
+    }
+
 });
+
+
+// =====================================================
+// CERRAR SESIÓN (CÓDIGO ORIGINAL SIN MODIFICACIONES)
+// =====================================================
 
 function logout() {
     localStorage.removeItem('idrogotech_user');
     alert('Sesión cerrada correctamente.');
     window.location.href = 'index.html';
 }
+
+
+// =====================================================
+// DESCARGAS SEGURAS (CÓDIGO ORIGINAL SIN MODIFICACIONES)
+// =====================================================
 
 function secureDownload(productName) {
     const currentUser = localStorage.getItem('idrogotech_user');
