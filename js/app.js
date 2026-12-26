@@ -23,80 +23,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================================
-    // SALUDO NAVIDEÑO FLOTANTE 5s (LLUVIA DE GLOBITOS)
+    // LLUVIA NAVIDEÑA + MENSAJE FLOTANTE 5s
     // =====================================================
 
-    const christmasIntro = document.getElementById('christmas-intro');
-    const christmasEffects = document.getElementById('christmas-effects');
-    const christmasToggle = document.getElementById('christmas-toggle');
-    const christmasClose = document.getElementById('christmas-close');
+    const rainLayer = document.getElementById('xmas-rain-layer');
+    const toast = document.getElementById('xmas-toast-2027');
+    const pillBtn = document.getElementById('xmas-pill');
+    const closeBtn = document.getElementById('xmas-close');
 
-    if (christmasIntro && christmasEffects) {
+    if (rainLayer && toast) {
+        const items = ['🎈', '🎄', '🎅', '🎁', '❄️', '✨', '🔔'];
 
-        const emojis = ['🎈', '🎄', '🎅', '🎁', '✨', '❄️', '🔔'];
-
-        for (let i = 0; i < 36; i++) {
-            const balloon = document.createElement('span');
-            balloon.classList.add('christmas-floating');
-            balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-            balloon.style.left = Math.random() * 100 + '%';
-            balloon.style.fontSize = (20 + Math.random() * 16).toFixed(0) + 'px';
-            balloon.style.animationDelay = (Math.random() * 3.5).toFixed(2) + 's';
-            balloon.style.animationDuration = (4.2 + Math.random() * 3.5).toFixed(2) + 's';
-            christmasEffects.appendChild(balloon);
+        for (let i = 0; i < 34; i++) {
+            const drop = document.createElement('span');
+            drop.className = 'xmas-drop';
+            drop.textContent = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = (Math.random() * 98).toFixed(1) + '%';
+            drop.style.fontSize = (18 + Math.random() * 14).toFixed(0) + 'px';
+            drop.style.animationDuration = (4.5 + Math.random() * 3.5).toFixed(2) + 's';
+            drop.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+            rainLayer.appendChild(drop);
         }
 
-        let hideTimer = null;
-        let removeTimer = null;
+        let autoHideTimer = null;
+        let cleanupTimer = null;
 
-        const scheduleHideAfter5s = () => {
-            clearTimeout(hideTimer);
-            clearTimeout(removeTimer);
+        const openFor5Seconds = () => {
+            clearTimeout(autoHideTimer);
+            clearTimeout(cleanupTimer);
 
-            hideTimer = setTimeout(() => {
-                if (document.body.contains(christmasIntro)) {
-                    christmasIntro.classList.add('christmas-hide');
-                }
+            toast.classList.remove('is-mini', 'is-gone');
+            toast.classList.add('is-open');
+
+            autoHideTimer = setTimeout(() => {
+                toast.classList.add('is-gone');
             }, 5000);
 
-            removeTimer = setTimeout(() => {
-                if (document.body.contains(christmasIntro)) christmasIntro.remove();
-                if (document.body.contains(christmasEffects)) christmasEffects.remove();
-            }, 5800);
+            cleanupTimer = setTimeout(() => {
+                toast.remove();
+                rainLayer.remove();
+            }, 5600);
         };
 
-        // Empieza pequeño (píldora) y se expande tras 0.9s para mostrarse 5 segundos
-        const autoExpand = setTimeout(() => {
-            if (!christmasIntro.classList.contains('christmas-hide')) {
-                christmasIntro.classList.remove('is-mini');
-                christmasIntro.classList.add('is-open');
-                scheduleHideAfter5s();
-            }
-        }, 900);
+        const startTimer = setTimeout(openFor5Seconds, 900);
 
-        if (christmasToggle) {
-            christmasToggle.addEventListener('click', () => {
-                clearTimeout(autoExpand);
-                christmasIntro.classList.remove('is-mini');
-                christmasIntro.classList.add('is-open');
-                scheduleHideAfter5s();
+        if (pillBtn) {
+            pillBtn.addEventListener('click', () => {
+                clearTimeout(startTimer);
+                openFor5Seconds();
             });
         }
 
-        if (christmasClose) {
-            christmasClose.addEventListener('click', () => {
-                clearTimeout(autoExpand);
-                clearTimeout(hideTimer);
-                clearTimeout(removeTimer);
-                christmasIntro.classList.add('christmas-hide');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                clearTimeout(startTimer);
+                clearTimeout(autoHideTimer);
+                clearTimeout(cleanupTimer);
+                toast.classList.add('is-gone');
                 setTimeout(() => {
-                    if (document.body.contains(christmasIntro)) christmasIntro.remove();
-                    if (document.body.contains(christmasEffects)) christmasEffects.remove();
-                }, 500);
+                    toast.remove();
+                    rainLayer.remove();
+                }, 400);
             });
         }
     }
-
 });
 
 
