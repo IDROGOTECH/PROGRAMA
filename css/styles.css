@@ -788,196 +788,161 @@ body {
 .repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
 
 /* =====================================================
-   INICIO - SALUDO NAVIDEÑO FLOTANTE 5s IDROGOTECH
+   LLUVIA NAVIDEÑA + MENSAJE FLOTANTE 5s IDROGOTECH
    ===================================================== */
 
-.christmas-intro {
+#xmas-rain-layer {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 99999;
-    max-width: calc(100vw - 32px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99990;
 }
 
-.christmas-mini-btn {
+.xmas-drop {
+    position: fixed;
+    top: -60px;
+    line-height: 1;
+    user-select: none;
+    will-change: transform;
+    animation-name: xmasFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes xmasFall {
+    0% {
+        transform: translate3d(0, -60px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.95;
+    }
+    50% {
+        transform: translate3d(18px, 52vh, 0) rotate(14deg);
+    }
+    90% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(-14px, 108vh, 0) rotate(-14deg);
+        opacity: 0;
+    }
+}
+
+.xmas-toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.xmas-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 9px 15px;
+    padding: 9px 14px;
     border-radius: 999px;
     border: 1px solid #ffdf70;
-    background: linear-gradient(135deg, #0a192f, #1d4ed8);
-    color: #fff;
+    background: #0a192f;
+    color: #ffdf70;
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    animation: christmasGrow 0.45s ease forwards;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
-.christmas-message {
+.xmas-panel {
     display: none;
     position: relative;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(10, 25, 47, 0.97);
+    border: 1px solid rgba(255, 223, 112, 0.8);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     text-align: center;
     color: #fff;
-    padding: 20px 22px;
-    width: 315px;
-    max-width: 100%;
-    border-radius: 16px;
-    background: linear-gradient(160deg, rgba(10, 25, 47, 0.98), rgba(23, 42, 69, 0.98));
-    border: 1px solid rgba(255, 223, 112, 0.75);
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(59, 130, 246, 0.25);
 }
 
-.christmas-intro.is-open .christmas-mini-btn {
+.xmas-toast.is-open .xmas-pill {
     display: none;
 }
 
-.christmas-intro.is-open .christmas-message {
+.xmas-toast.is-open .xmas-panel {
     display: block;
-    animation: christmasGrow 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: xmasPop 0.35s ease forwards;
 }
 
-.christmas-close {
+.xmas-close {
     position: absolute;
     top: 6px;
     right: 10px;
-    background: transparent;
+    width: 26px;
+    height: 26px;
     border: none;
+    background: transparent;
     color: #cbd5e1;
-    font-size: 1.35rem;
-    cursor: pointer;
+    font-size: 1.3rem;
     line-height: 1;
+    cursor: pointer;
 }
 
-.christmas-close:hover {
+.xmas-close:hover {
     color: #ffdf70;
 }
 
-.christmas-emojis {
-    font-size: 24px;
+.xmas-icons {
+    font-size: 1.25rem;
     letter-spacing: 3px;
-    margin-bottom: 10px;
-    animation: christmasFloat 2s ease-in-out infinite;
+    margin-bottom: 8px;
 }
 
-.christmas-title {
-    font-size: 1.3rem;
+.xmas-heading {
+    font-size: 1.12rem;
     font-weight: 800;
     line-height: 1.25;
-    margin: 4px 0 8px;
-    background: linear-gradient(90deg, #ffdf70, #ffffff, #7dd3fc, #ffdf70);
-    background-size: 220% auto;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #ffdf70, #ffffff, #7dd3fc);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: christmasShine 3s linear infinite;
 }
 
-.christmas-brand {
-    font-size: 0.95rem;
+.xmas-sub {
+    font-size: 0.9rem;
     color: #e2e8f0;
-    margin: 6px 0;
+    margin-bottom: 4px;
 }
 
-.christmas-brand strong {
+.xmas-sub strong {
     color: #ffdf70;
-    font-weight: 800;
-    letter-spacing: 0.5px;
 }
 
-.christmas-tagline {
+.xmas-foot {
     display: block;
+    font-size: 0.82rem;
     color: #93c5fd;
-    font-size: 0.86rem;
-    margin-top: 6px;
 }
 
-.christmas-hide {
+.xmas-toast.is-gone {
     opacity: 0;
-    transform: translateY(18px) scale(0.8);
+    transform: translateY(14px) scale(0.85);
     pointer-events: none;
 }
 
-#christmas-effects {
-    position: fixed;
-    inset: 0;
-    z-index: 99998;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.christmas-floating,
-.christmas-balloon {
-    position: fixed;
-    top: -80px;
-    font-size: 28px;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
-    animation: balloonRain 5.5s linear forwards;
-}
-
-@keyframes christmasGrow {
-    0% {
-        transform: scale(0.2);
+@keyframes xmasPop {
+    from {
+        transform: scale(0.35);
         opacity: 0;
     }
-    100% {
+    to {
         transform: scale(1);
         opacity: 1;
     }
 }
-
-@keyframes christmasShine {
-    0% {
-        background-position: 0% center;
-    }
-    100% {
-        background-position: 220% center;
-    }
-}
-
-@keyframes christmasFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-@keyframes balloonRain {
-    0% {
-        transform: translate3d(0, 0, 0) rotate(-10deg);
-        opacity: 0;
-    }
-    12% {
-        opacity: 1;
-    }
-    50% {
-        transform: translate3d(22px, 55vh, 0) rotate(12deg);
-    }
-    100% {
-        transform: translate3d(-18px, 112vh, 0) rotate(-16deg);
-        opacity: 0;
-    }
-}
-
-@media (max-width: 600px) {
-    .christmas-intro {
-        right: 12px;
-        bottom: 12px;
-    }
-
-    .christmas-emojis {
-        font-size: 20px;
-    }
-
-    .christmas-message {
-        padding: 16px;
-    }
-}
-
-/* =====================================================
-   FIN - SALUDO NAVIDEÑO FLOTANTE 5s IDROGOTECH
-   ===================================================== */
