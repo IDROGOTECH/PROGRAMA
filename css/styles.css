@@ -910,7 +910,7 @@ body {
 
 .christmas-floating,
 .christmas-balloon {
-    position: absolute;
+    position: fixed;
     top: -80px;
     font-size: 28px;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
