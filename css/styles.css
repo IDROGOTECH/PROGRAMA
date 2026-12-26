@@ -785,3 +785,145 @@ body {
         .repo-modal-card h3 { color: var(--primary); margin-bottom: 8px; }
         .repo-modal-card p { color: #64748b; margin-bottom: 20px; }
         .repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+/* =====================================================
+   INICIO - SALUDO NAVIDEÑO IDROGOTECH 2026-2027
+   ===================================================== */
+
+.christmas-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.88);
+    overflow: hidden;
+    animation: christmasFadeOut 5s ease 0s forwards;
+}
+
+.christmas-message {
+    text-align: center;
+    color: #fff;
+    padding: 25px;
+    max-width: 90%;
+    animation: christmasGrow 5s ease forwards;
+}
+
+.christmas-emojis {
+    font-size: 38px;
+    margin-bottom: 20px;
+    animation: christmasFloat 2s ease-in-out infinite;
+}
+
+.christmas-message h2 {
+    color: #ffdf70;
+    font-size: clamp(30px, 6vw, 58px);
+    margin: 10px 0;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+.christmas-message h3 {
+    color: #fff;
+    font-size: clamp(20px, 4vw, 35px);
+    margin: 12px 0;
+}
+
+.christmas-message p {
+    font-size: clamp(18px, 3vw, 25px);
+    margin: 15px 0;
+}
+
+.christmas-message strong {
+    color: #ffdf70;
+    font-weight: 800;
+}
+
+.christmas-message span {
+    display: block;
+    color: #bdeaff;
+    font-size: clamp(15px, 2.5vw, 21px);
+    margin-top: 12px;
+}
+
+#christmas-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.christmas-balloon {
+    position: absolute;
+    bottom: -80px;
+    font-size: 30px;
+    animation: balloonRise 5s linear forwards;
+}
+
+@keyframes christmasGrow {
+    0% {
+        transform: scale(0.05);
+        opacity: 0;
+    }
+    15% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    75% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes christmasFadeOut {
+    0%, 80% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@keyframes christmasFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes balloonRise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .christmas-emojis {
+        font-size: 28px;
+    }
+
+    .christmas-message {
+        padding: 15px;
+    }
+}
+
+/* =====================================================
+   FIN - SALUDO NAVIDEÑO IDROGOTECH 2026-2027
+   ===================================================== */
