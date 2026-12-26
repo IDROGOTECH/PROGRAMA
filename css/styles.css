@@ -788,7 +788,7 @@ body {
 .repo-modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
 
 /* =====================================================
-   LLUVIA NAVIDEÑA + MENSAJE FLOTANTE 5s IDROGOTECH
+   LLUVIA NAVIDEÑA + SALUDO CENTRAL QUE EXPLOTA
    ===================================================== */
 
 #xmas-rain-layer {
@@ -799,7 +799,7 @@ body {
     height: 100vh;
     overflow: hidden;
     pointer-events: none;
-    z-index: 99990;
+    z-index: 900; /* Debajo del navbar (1000) para no tapar el menú */
 }
 
 .xmas-drop {
@@ -838,7 +838,15 @@ body {
     right: 18px;
     bottom: 18px;
     z-index: 99999;
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition: opacity 0.35s ease;
+}
+
+.xmas-toast.is-center {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
 }
 
 .xmas-pill {
@@ -859,15 +867,15 @@ body {
 .xmas-panel {
     display: none;
     position: relative;
-    width: 300px;
-    max-width: calc(100vw - 32px);
-    padding: 18px 20px;
-    border-radius: 14px;
-    background: rgba(10, 25, 47, 0.97);
-    border: 1px solid rgba(255, 223, 112, 0.8);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    width: min(440px, calc(100vw - 32px));
+    padding: 26px 24px;
+    border-radius: 18px;
+    background: rgba(10, 25, 47, 0.96);
+    border: 2px solid rgba(255, 223, 112, 0.85);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.35);
     text-align: center;
     color: #fff;
+    transform-origin: center center;
 }
 
 .xmas-toast.is-open .xmas-pill {
@@ -876,19 +884,53 @@ body {
 
 .xmas-toast.is-open .xmas-panel {
     display: block;
-    animation: xmasPop 0.35s ease forwards;
+    animation: xmasGrow5s 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.xmas-toast.is-bursting .xmas-panel {
+    animation: xmasPopOut 0.45s ease-in forwards;
+}
+
+@keyframes xmasGrow5s {
+    0% {
+        transform: scale(0.12);
+        opacity: 0;
+    }
+    18% {
+        transform: scale(0.88);
+        opacity: 1;
+    }
+    75% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.16);
+        opacity: 1;
+    }
+}
+
+@keyframes xmasPopOut {
+    0% {
+        transform: scale(1.16);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.75);
+        opacity: 0;
+    }
 }
 
 .xmas-close {
     position: absolute;
-    top: 6px;
-    right: 10px;
-    width: 26px;
-    height: 26px;
+    top: 8px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
     border: none;
     background: transparent;
     color: #cbd5e1;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
 }
@@ -898,24 +940,25 @@ body {
 }
 
 .xmas-icons {
-    font-size: 1.25rem;
-    letter-spacing: 3px;
-    margin-bottom: 8px;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
 }
 
 .xmas-heading {
-    font-size: 1.12rem;
+    font-size: clamp(1.25rem, 3.2vw, 1.85rem);
     font-weight: 800;
-    line-height: 1.25;
-    margin-bottom: 6px;
-    background: linear-gradient(90deg, #ffdf70, #ffffff, #7dd3fc);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #ffdf70, #ffffff, #7dd3fc, #ffdf70);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .xmas-sub {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #e2e8f0;
     margin-bottom: 4px;
 }
@@ -926,23 +969,39 @@ body {
 
 .xmas-foot {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     color: #93c5fd;
 }
 
-.xmas-toast.is-gone {
-    opacity: 0;
-    transform: translateY(14px) scale(0.85);
+/* Capa de explosión en globitos */
+.xmas-burst-layer {
+    position: fixed;
+    inset: 0;
     pointer-events: none;
+    z-index: 100000;
+    overflow: hidden;
 }
 
-@keyframes xmasPop {
-    from {
-        transform: scale(0.35);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
+.xmas-burst-balloon {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    line-height: 1;
+    user-select: none;
+    transform: translate(-50%, -50%) scale(0.3);
+    animation: xmasBalloonExplode cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes xmasBalloonExplode {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
         opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
     }
 }
