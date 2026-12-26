@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================================
-    // SALUDO NAVIDEÑO FLOTANTE 5s (EMPIEZA PEQUEÑO)
+    // SALUDO NAVIDEÑO FLOTANTE 5s (LLUVIA DE GLOBITOS)
     // =====================================================
 
     const christmasIntro = document.getElementById('christmas-intro');
@@ -35,13 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const emojis = ['🎈', '🎄', '🎅', '🎁', '✨', '❄️', '🔔'];
 
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 36; i++) {
             const balloon = document.createElement('span');
             balloon.classList.add('christmas-floating');
             balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
             balloon.style.left = Math.random() * 100 + '%';
-            balloon.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
-            balloon.style.animationDuration = (3.2 + Math.random() * 2.2).toFixed(2) + 's';
+            balloon.style.fontSize = (20 + Math.random() * 16).toFixed(0) + 'px';
+            balloon.style.animationDelay = (Math.random() * 3.5).toFixed(2) + 's';
+            balloon.style.animationDuration = (4.2 + Math.random() * 3.5).toFixed(2) + 's';
             christmasEffects.appendChild(balloon);
         }
 
